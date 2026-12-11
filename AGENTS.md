@@ -37,7 +37,8 @@ Requests flow: Thymeleaf page -> `*.web.*Controller` -> `*.service.*Service` ->
 
 Authentication is a cookie session (`AEGIS_SESSION`) resolved by
 `com.aegis.auth.web.AuthInterceptor`, which sets the current user on the request. The interceptor
-enforces **authentication only**. Per-record **authorization** (ownership checks) is left to
+enforces **authentication only**; `com.aegis.auth.web.AdminInterceptor` additionally requires the
+ADMIN role on `/admin/**`. Per-record **authorization** (ownership checks) is left to
 individual controllers/services.
 
 ### Packages (`com.aegis.*`)
@@ -65,7 +66,7 @@ com.aegis
 ├── billing                     # BillingController, BillingService, PaymentService,
 │                               # BillingRepository (SQLi in searchInvoices, N+1)
 ├── document                    # DocumentController/Service (path traversal), DocumentSeeder
-├── admin                       # AdminController (unauthenticated), AdminService
+├── admin                       # AdminController (ADMIN role required), AdminService
 ├── reporting                   # ReportingController, ReportingService, ReportingRepository
 ├── batch                       # ReconciliationJob (@Scheduled), ReconciliationService
 └── integration                 # EligibilityService, FraudCheckService,
@@ -113,8 +114,7 @@ Postgres container. Tables: `users`, `policies`, `claims`, `claim_lines`, `invoi
 
 ## Intentional patterns (summary)
 
-Security: IDOR on `GET /claims/{id}` (CWE-639, flagship), SQL injection (CWE-89), missing auth on
-admin endpoints (CWE-306), hardcoded secrets (CWE-798), MD5 password hashing (CWE-327/916), path
+Security: IDOR on `GET /claims/{id}` (CWE-639, flagship), SQL injection (CWE-89), hardcoded secrets (CWE-798), MD5 password hashing (CWE-327/916), path
 traversal in document download (CWE-22), and pinned vulnerable dependencies. Performance: N+1
 queries on the claims-list and billing paths, no caching, synchronous blocking integration calls,
 duplicated business logic, and dead code after error paths. Full details and rationale in

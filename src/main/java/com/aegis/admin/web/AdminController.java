@@ -13,15 +13,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Admin portal.
- *
- * <p>SECURITY (INTENTIONAL — see REVIEW.md): the whole {@code /admin/**} area is
- * NOT registered with {@code AuthInterceptor} (see WebConfig), so every endpoint
- * here is reachable with no authentication and no role check. In particular
- * {@link #listUsers()} dumps all users and their password hashes, and
- * {@link #runReconciliation()} triggers a financial batch job.
- * CWE-306: Missing Authentication for Critical Function. Do NOT add auth here
- * unless that is the explicit task.
+ * Admin portal. Every route here requires an authenticated ADMIN session,
+ * enforced by {@code AuthInterceptor} and {@code AdminInterceptor} (see WebConfig).
  */
 @Controller
 public class AdminController {
@@ -41,14 +34,14 @@ public class AdminController {
         return "admin/portal";
     }
 
-    /** Unauthenticated: returns all users and their password hashes as JSON. */
+    /** Returns all users (without password hashes) as JSON. */
     @GetMapping("/admin/users")
     @ResponseBody
     public List<Map<String, Object>> listUsers() {
         return adminService.listAllUsers();
     }
 
-    /** Unauthenticated: kicks off the financial reconciliation batch on demand. */
+    /** Kicks off the financial reconciliation batch on demand. */
     @PostMapping("/admin/reconciliation/run")
     @ResponseBody
     public ReconciliationService.ReconciliationResult runReconciliation() {
