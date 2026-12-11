@@ -61,9 +61,9 @@ com.aegis
 │   ├── service/ClaimService         # list/detail reads (N+1)
 │   ├── service/ClaimIntakeService   # submit + validate
 │   ├── service/AdjudicationService  # adjudicate + trigger payment
-│   └── repository/ClaimRepository   # raw JDBC (SQLi in searchByStatus)
+│   └── repository/ClaimRepository   # raw JDBC
 ├── billing                     # BillingController, BillingService, PaymentService,
-│                               # BillingRepository (SQLi in searchInvoices, N+1)
+│                               # BillingRepository (N+1)
 ├── document                    # DocumentController/Service (path traversal), DocumentSeeder
 ├── admin                       # AdminController (unauthenticated), AdminService
 ├── reporting                   # ReportingController, ReportingService, ReportingRepository
@@ -113,9 +113,9 @@ Postgres container. Tables: `users`, `policies`, `claims`, `claim_lines`, `invoi
 
 ## Intentional patterns (summary)
 
-Security: IDOR on `GET /claims/{id}` (CWE-639, flagship), SQL injection (CWE-89), missing auth on
-admin endpoints (CWE-306), hardcoded secrets (CWE-798), MD5 password hashing (CWE-327/916), path
-traversal in document download (CWE-22), and pinned vulnerable dependencies. Performance: N+1
+Security: IDOR on `GET /claims/{id}` (CWE-639, flagship), missing auth on admin endpoints
+(CWE-306), hardcoded secrets (CWE-798), MD5 password hashing (CWE-327/916), path traversal in
+document download (CWE-22), and pinned vulnerable dependencies. Performance: N+1
 queries on the claims-list and billing paths, no caching, synchronous blocking integration calls,
 duplicated business logic, and dead code after error paths. Full details and rationale in
 [`REVIEW.md`](REVIEW.md).

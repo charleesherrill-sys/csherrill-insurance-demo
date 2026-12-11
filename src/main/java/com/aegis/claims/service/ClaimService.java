@@ -43,7 +43,7 @@ public class ClaimService {
         return claims;
     }
 
-    /** Same N+1 shape, but with a user-supplied status filter (see repository SQLi note). */
+    /** Same N+1 shape, but with a user-supplied status filter. */
     public List<Claim> searchClaimsForMember(long memberUserId, String status) {
         List<Claim> claims = claimRepository.searchByStatus(memberUserId, status);
         for (Claim claim : claims) {
