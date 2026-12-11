@@ -72,7 +72,6 @@
       "parent": "Overview & Architecture",
       "page_notes": [
         "IDOR / broken access control on ClaimDetailController.getClaim (CWE-639) is the flagship issue.",
-        "SQL injection via string concatenation in ClaimRepository.searchByStatus and BillingRepository.searchInvoices (CWE-89).",
         "Missing authentication on AdminController endpoints (CWE-306); hardcoded secrets in AppConfig/application.properties (CWE-798); MD5 password hashing (CWE-327/916); path traversal in DocumentService/DocumentController (CWE-22); pinned vulnerable dependencies log4j-core 2.14.1 and commons-collections 3.2.1 in pom.xml."
       ]
     }
